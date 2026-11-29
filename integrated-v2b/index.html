@@ -772,6 +772,14 @@ input,textarea,select{font:inherit;color:inherit}
 .kcol.td .kl p.ki.c::before{left:4px}
 .kcol.td .kl p.nt{font-size:13px}
 .kcol:not(.td) .kl p.nt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;line-height:1.35}
+.aquick{gap:12px}
+.aquick button.aqt{height:64px;justify-content:flex-start;gap:12px;padding:0 14px;text-align:left}
+.aqt .aqi{width:36px;height:36px;border-radius:50%;background:#f1f3f6;display:flex;align-items:center;justify-content:center;color:#333;flex:none}
+.aqt .aqx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.aqt .aqx small{font-size:11px;color:#888;font-weight:600}
+.aqt .aqx b{font-size:13.5px;color:#111;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aqt .aqx em{font-style:normal;font-size:11px;color:#777;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aqt>svg{flex:none;color:#aaa}
 </style>
 </head>
 <body>
@@ -796,6 +804,10 @@ const I={
  gear:sv(16,'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',{sw:1.7}),
  l:sv(12,'<path d="M15 5l-7 7 7 7"/>',{sw:3}), r:sv(12,'<path d="M9 5l7 7-7 7"/>',{sw:3}),
  back:sv(20,'<path d="M19 12H5M11 6l-6 6 6 6"/>',{sw:2.2}),
+ meal0:sv(20,'<path d="M4 3v8a3 3 0 006 0V3M7 3v18M17 21V3c-2 0-3.5 2-3.5 6s1.5 5 3.5 5"/>',{sw:1.8}),
+ att0:sv(20,'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',{sw:1.8}),
+ re0:sv(20,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',{sw:1.8}),
+ faq0:sv(20,'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>',{sw:1.8}),
  chev:sv(14,'<path d="M9 5l7 7-7 7"/>',{sw:2.2}),
  down:sv(12,'<path d="M6 9l6 6 6-6"/>',{sw:2.4}),
  x:sv(20,'<path d="M5 5l14 14M19 5L5 19"/>'),
@@ -1396,12 +1408,12 @@ function owl(){
 /* =========================================================
    5. 행정 : 공지사항 / 상담 / 생활
    ========================================================= */
-const ADM=[['공지',[['notice','공지사항']]],['상담',[['c-tch','담임 · 학습 매니저'],['c-meet','TA · SA Meet']]],['생활',[['pen','벌점'],['att','출결 / 문의'],['lect','선택특강 신청'],['tt','시간표'],['meal','급식'],['re','리클래스 수강']]]];
+const ADM=[['공지',[['notice','공지사항']]],['상담',[['c-tch','담임 · 학습 매니저'],['c-meet','TA · SA Meet']]],['생활',[['att','출결 / 벌점'],['pen','벌점'],['lect','선택특강 신청'],['tt','시간표'],['meal','급식'],['re','리클래스 수강'],['faq','문의 / FAQ']]]];
 function admHome(){
  const done=k=>S.cs.done.find(x=>x.k===k);
  const nT=MEETS['c-meet'].filter(m=>m[4]==='TA').length,nS=MEETS['c-meet'].filter(m=>m[4]==='SA').length,lL=LECT.filter(l=>l.left).length,lOn=LECT.filter(l=>l.on).length;
  const C=[['c-tch','담임 · 학습 매니저','정OO · 한OO 선생님 · 생활 / 학습 상담',MEETS['c-tch'],'선생님 선택'],['c-meet','TA · SA Meet',`TA ${nT}명 · SA ${nS}명 · 문항 질의 / 입시 상담`,MEETS['c-meet'],'TA · SA 선택'],['lect','선택특강 신청',`신청 가능 ${lL}개 · ${lOn?`신청한 특강 ${lOn}개`:'아직 신청 없음'} · 11/4 (수) 22:00 마감`,null,'특강 보기']];
- const Q=[['tt','시간표'],['meal','급식'],['att','출결 / 문의'],['pen','벌점'],['re','리클래스']];
+ const Q=[['meal','급식',I.meal0,'석식 17:50','제육볶음 · 계란국 외 3'],['att','출결 / 벌점',I.att0,'07:52 입실 · 정상','누적 벌점 3점 · 상점 2점'],['re','리클래스',I.re0,'수강 가능 3개','미적분 기출 분석 3강 외 2'],['faq','문의 / FAQ',I.faq0,'1:1 문의 · FAQ','답변 완료 1건']];
  const EV={4:[['특강 신청 마감','r']],5:[['수학 특강 19:00','l']],9:[['좌석 재배치','g']],12:[['재종 모의고사','e']],19:[['대학수학능력시험','k']]};
  const ev=d=>{const a=(EV[d]||[]).slice();LECT.forEach(l=>{if(l.on){const m=l.when.match(/11\/(\d+)/);if(m&&+m[1]===d&&!a.some(x=>x[0].includes(l.t)))a.push([`${l.t.replace(/\[|\].*/g,'')} 특강`,'l'])}});S.cs.done.forEach(x=>{const m=x.t.match(/11\/(\d+)/);if(m&&+m[1]===d)a.push([`상담 ${x.t.split(' ').pop()}`,'c'])});return a};
  const cells=[];for(let k=0;k<35;k++)cells.push(k+1);
@@ -1410,7 +1422,7 @@ function admHome(){
    ${NOTICE.slice(0,3).map((n,i)=>`<button class="anr" data-a="admOpen" data-v="${i}">${n.must?'<span class="tag t-red">필독</span>':'<span class="tag t-gray">일반</span>'}<b>${n.t}</b>${i<2?'<i class="nd"></i>':''}<span class="muted">${n.d}</span>${I.chev}</button>`).join('')}</div>
   <div class="amid">
    <div class="panel awk">${(()=>{const w=S.wk||0,days=[...Array(7)].map((_,k)=>1+w*7+k),W=['일','월','화','수','목','금','토'];
-     return `<div class="wkh"><button class="ca ${w?'':'dis'}" ${w?'data-a="wkNav" data-v="-1"':''}>${I.l}</button><b>11월 ${w+1}주차</b><span class="muted">${days[0]>30?'12.'+(days[0]-30):'11.'+days[0]} ~ ${days[6]>30?'12. '+(days[6]-30):'11. '+days[6]}</span><button class="ca ${w<4?'':'dis'}" ${w<4?'data-a="wkNav" data-v="1"':''}>${I.r}</button><button class="pb" data-a="wkNav" data-v="0">오늘</button></div>
+     return `<div class="wkh"><button class="ca ${w?'':'dis'}" ${w?'data-a="wkNav" data-v="-1"':''}>${I.l}</button><b>11월 ${w+1}주차</b><span class="muted">${days[0]>30?'12.'+(days[0]-30):'11.'+days[0]} ~ ${days[6]>30?'12. '+(days[6]-30):'11. '+days[6]}</span><button class="ca ${w<4?'':'dis'}" ${w<4?'data-a="wkNav" data-v="1"':''}>${I.r}</button><button class="pb" data-a="wkNav" data-v="0">오늘</button><button class="pb" style="margin-left:auto" data-a="admGo" data-v="tt">전체 시간표 ${I.chev}</button></div>
      <div class="wkg" style="grid-template-columns:${days.map(d=>d===3&&w===0?'3.4fr':'1fr').join(' ')}">${days.map((d,k)=>{const ok=d<=30,dd=ok?d:d-30,td=ok&&d===3,wk=k===0||k===6,e=ok?ev(d):[];const N=ok?(EV[d]||[]):[];
        const it=[];if(ok&&td){const ci=d-2;if(ci>=0&&ci<=4)clsOf(ci).forEach(([s0,st,en])=>it.push({k:'c',tm:st,te:en,t:`${s0==='지구과학I'?'지구':s0==='생활과윤리'?'생윤':s0} ${TEACH[s0][0]}T`,col:SCOL[s0]}));
         if(ci>=0&&ci<=6)plansOf(ci).forEach(p=>it.push({k:'p',tm:p.from,t:p.t,col:SCOL[p.s]||'#888',mk:p.mark}));
@@ -1420,18 +1432,18 @@ function admHome(){
        return `<div class="kcol ${td?'td':''} ${ok?'':'x'}"><div class="kdh ${wk?'su':''}"><small>${W[k]}</small><b>${dd}</b>${td?`<em data-a="goSch">오늘 ${I.chev}</em>`:''}</div><div class="kl">${N.map(x=>`<p class="nt ${x[1]}" title="${x[0]}">${x[0]}</p>`).join('')}${N.length&&it.length?'<div class="kgap"></div>':''}${it.map(x=>`<p class="ki ${x.k}" style="--c:${x.col}"><span>${x.tm}${x.te?' – '+x.te:''}</span><em>${x.t}</em></p>`).join('')}${!N.length&&!it.length&&ok?`<p class="none">${wk?'주말':'일정 없음'}</p>`:''}</div></div>`}).join('')}</div>`})()}</div>
    <div class="acol">${C.map(([k,t,d,ppl,btn])=>{const x=done(k);return `<button class="panel arow" data-a="admGo" data-v="${k}">${ppl?`<span class="av g">${ppl.slice(0,3).map(m=>`<i>${m[0][0]}</i>`).join('')}</span>`:`<span class="av g"><i style="width:34px;border-radius:8px;font-size:11px">특강</i></span>`}<div style="flex:1;min-width:0"><b>${t}${k==='lect'?' <span class="tag t-red">D-1</span>':''}</b><p class="muted">${x?`<span style="color:#111;font-weight:600">예약됨 · ${x.p?x.p+' · ':''}${x.t}</span>`:d}</p></div><span class="ab2">${I.chev}</span></button>`}).join('')}</div>
   </div>
-  <div class="aquick">${Q.map(([k,t])=>`<button data-a="admGo" data-v="${k}">${t}</button>`).join('')}</div>
+  <div class="aquick">${Q.map(([k,t,ic,a,b])=>`<button class="aqt" data-a="admGo" data-v="${k}"><span class="aqi">${ic}</span><span class="aqx"><small>${t}</small><b>${a}</b><em>${b}</em></span>${I.chev}</button>`).join('')}</div>
  </div>`}
 function adm(){
  if(S.adm==='home')return admHome();
  const label=ADM.flatMap(g=>g[1]).find(x=>x[0]===S.adm)[1];
  const sub=S.adm==='notice'&&S.admD!=null?NOTICE[S.admD].t:MEETS[S.adm]&&S.cs.pick!=null?MEETS[S.adm][S.cs.pick][0]+' '+MEETS[S.adm][S.cs.pick][4]:null;
- const DESC={notice:'재종 행정팀 공지 · 필독 공지는 맨 위에 고정돼요','c-tch':'담임 선생님 또는 학습 매니저를 고른 뒤 상담을 예약해요','c-study':'학습 계획 · 성적 상담을 예약해요','c-meet':'TA 또는 SA를 고른 뒤 상담 시간을 예약해요',pen:'누적 벌점과 상점 내역을 확인해요',att:'출결 현황 확인 및 결석 · 지각을 신청해요',lect:'이번 주 선택특강을 신청하고 취소해요',tt:'이번 학기 재종 시간표를 확인해요',meal:'오늘의 조식 · 중식 · 석식 메뉴예요',re:'놓친 강의를 다시 수강해요'};
+ const DESC={notice:'재종 행정팀 공지 · 필독 공지는 맨 위에 고정돼요','c-tch':'담임 선생님 또는 학습 매니저를 고른 뒤 상담을 예약해요','c-study':'학습 계획 · 성적 상담을 예약해요','c-meet':'TA 또는 SA를 고른 뒤 상담 시간을 예약해요',pen:'누적 벌점과 상점 내역을 확인해요',att:'출결 현황 · 결석 · 지각 신청과 벌점 · 상점 내역을 확인해요',faq:'자주 묻는 질문을 확인하고 행정팀에 1:1 문의해요',lect:'이번 주 선택특강을 신청하고 취소해요',tt:'이번 학기 재종 시간표를 확인해요',meal:'오늘의 조식 · 중식 · 석식 메뉴예요',re:'놓친 강의를 다시 수강해요'};
  return header()+`<div class="adh"><button class="abk" data-a="admGo" data-v="home">${I.l}</button><div><div class="crumb"><button data-a="admGo" data-v="home">행정</button>${I.chev}${sub?`<button data-a="${S.adm==='notice'?'admD':'csPick'}" data-v="-1">${label}</button>${I.chev}<b>${sub}</b>`:`<b>${label}</b>`}</div><h2>${label}</h2><p class="muted">${DESC[S.adm]||''}</p></div><span class="muted" style="margin-left:auto;font-size:12px">57285288 / 임시관 / 1 / 2</span></div><div class="main">
  <div class="panel col" style="flex:1;gap:0"><div class="scroll" style="flex:1;padding:${S.adm==='tt'?'0':'20px 28px 22px'}">${admBody()}</div></div></div>`;
 }
-function admBody(){
- const k=S.adm;
+function admBody(kk){
+ const k=kk||S.adm;
  if(k==='notice'){if(S.admD!=null){const n=NOTICE[S.admD];return `<button class="pb" data-a="admD" data-v="-1">${I.l} 목록</button><h3 style="font-size:19px;margin:18px 0 6px">${n.must?'<span class="tag t-red">필독</span> ':''}${n.t}</h3><p class="muted" style="font-size:12px">시대인재 재종 행정팀 · 2026. ${n.d}</p><div style="border-top:1px solid var(--line);margin-top:16px;padding-top:16px;font-size:14px;line-height:1.8">${n.b}</div>`}
   return NOTICE.map((n,i)=>`<button class="nrow" data-a="admD" data-v="${i}">${n.must?'<span class="tag t-red">필독</span>':'<span class="tag t-gray">일반</span>'}<span style="flex:1">${n.t}</span><span class="muted" style="font-size:12px">${n.d}</span>${I.chev}</button>`).join('')}
  if(MEETS[k]&&S.cs.pick==null){const L=MEETS[k],f=S.cs.f||'전체',cats=['전체',...new Set(L.map(m=>m[4]))];
@@ -1453,7 +1465,8 @@ function admBody(){
   let cal='<div class="cal">'+['월','화','수','목','금','토','일'].map(d=>`<div class="h">${d}</div>`).join('')+[26,27,28,29,30,31].map(d=>`<div class="x">${d}</div>`).join('');
   for(let d=1;d<=30;d++){const s=d<=3?(d===1?null:['출석','t-dark']):null;cal+=`<div>${d}${s?`<br><span class="tag ${s[1]}" style="margin-top:4px">${s[0]}</span>`:''}</div>`}
   cal+='</div>';
-  return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><b style="font-size:16px">2026년 11월</b><span class="tag t-gray">10월 출석률 98.2% · 지각 1회</span><button class="kb" style="margin-left:auto" data-a="attForm">결석 / 지각 신청</button></div>${S.att?`<div style="padding:12px 14px;background:#f6f9ff;border-radius:6px;font-size:12.5px;margin-bottom:12px">신청 완료 · ${S.att}</div>`:''}${cal}`}
+  return `<div class="fl" style="margin:0 0 12px;font-size:15px">출결</div><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><b style="font-size:16px">2026년 11월</b><span class="tag t-gray">10월 출석률 98.2% · 지각 1회</span><button class="kb" style="margin-left:auto" data-a="attForm">결석 / 지각 신청</button></div>${S.att?`<div style="padding:12px 14px;background:#f6f9ff;border-radius:6px;font-size:12.5px;margin-bottom:12px">신청 완료 · ${S.att}</div>`:''}${cal}<div class="fl" style="margin:26px 0 12px;font-size:15px">벌점 · 상점</div>${admBody('pen')}`}
+ if(k==='faq')return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><b style="font-size:15px">1:1 문의</b><span class="tag t-gray">답변 완료 1건</span><button class="kb" style="margin-left:auto" data-a="faqAsk">문의하기</button></div><div class="nrow"><span class="tag t-dark">답변 완료</span><span style="flex:1">수학 콘텐츠 배부 누락 문의</span><span class="muted" style="font-size:12px">11. 01</span></div><div class="fl" style="margin:26px 0 8px;font-size:15px">자주 묻는 질문</div>${[['결석 · 지각 신청은 언제까지 해야 하나요?','당일 08:00 전까지 출결 / 벌점 화면에서 신청해 주세요. 이후에는 담임 선생님께 직접 말씀해 주세요.'],['벌점이 누적되면 어떻게 되나요?','누적 5점부터 담임 상담, 10점부터 학부모 안내가 진행돼요.'],['리클래스는 언제까지 볼 수 있나요?','결강일로부터 2주 동안 수강할 수 있어요.'],['선택특강 신청을 취소할 수 있나요?','신청 마감 전까지 선택특강 화면에서 취소할 수 있어요.'],['콘텐츠가 배부되지 않았어요','콘텐츠 > 해당 칸을 눌러 배부 문의를 남기면 행정팀이 확인해요.']].map(([q,a],i)=>`<button class="nrow faq" style="flex-direction:column;align-items:stretch;height:auto;padding:14px 4px" data-a="faqT" data-v="${i}"><span style="display:flex;gap:8px;font-weight:700"><b style="color:#2563eb">Q</b><span style="flex:1;text-align:left">${q}</span>${S.faq===i?'−':'+'}</span>${S.faq===i?`<span class="muted" style="text-align:left;font-size:13px;line-height:1.6;margin:8px 0 0 20px">${a}</span>`:''}</button>`).join('')}`;
  if(k==='lect')return LECT.map((l,i)=>`<div class="nrow" style="height:72px"><div style="flex:1"><b style="font-size:14px">${l.t}</b><p class="muted" style="font-size:12px;margin-top:4px">${l.who} · ${l.when} · ${l.left?`잔여 ${l.left}석`:'마감'}</p></div>${l.on?`<button class="kb ghost" data-a="lect" data-v="${i}">신청 취소</button>`:l.left?`<button class="kb" data-a="lect" data-v="${i}">신청하기</button>`:'<button class="kb dis">마감</button>'}</div>`).join('')+`<p class="muted" style="font-size:11.5px;margin-top:14px">신청 마감 11/4(수) 22:00</p>`;
  if(k==='tt'){
   return `<div class="ttp"><h2>이현서님의 시간표</h2><p class="sub">57285288 / 임시관 / 1 / 2</p><div class="dl"><button data-a="ttDown">시간표 다운로드 <span>↓</span></button></div>
@@ -1589,7 +1602,7 @@ const ACT={
   if(r.nobuy){toast('구매하지 않은 콘텐츠예요');return}
   if(r.t!=='모의고사'){const c=ensureContent(r.s,r.n,+b.dataset.n);S.modal={t:'mode',cid:c.id};return}
   D.pop={r:+b.dataset.r,n:b.dataset.n,st}},
- dNoDist:()=>{D.pop=null;toast('배부 문의가 행정 > 출결/문의로 접수됐어요')},
+ dNoDist:()=>{D.pop=null;toast('배부 문의가 행정 > 문의 / FAQ로 접수됐어요')},
  dClose:()=>{D.pop=null},
  dOpen:()=>{const r=ROWS[D.pop.r],c=ensureContent(r.s,r.n,+D.pop.n);D.pop=null;S.modal={t:'mode',cid:c.id}},
  dIn:()=>{D.pop.step='in'},dBack:()=>{D.pop.step=null},
@@ -1608,6 +1621,8 @@ const ACT={
  tab:v=>{S.tab=v;S.wd=null;S.askD=null},
  noop:()=>{},
  noti:()=>{S.side='noti'},sClose:()=>{S.side=null},settings:()=>{S.side='settings'},mClose:()=>{S.modal=null},
+ faqT:v=>{S.faq=S.faq===+v?null:+v},
+ faqAsk:()=>toast('1:1 문의 작성 화면 (프로토타입)'),
  goSch:()=>{S.side=null;S.tab='study';S.studySub='record'},
  notiGo:v=>{S.side=null;if(v==='m-sv-25-up'){S.tab='home';S.homeSub='grade';S.gView='report';S.gSel='m-sv-24'}else if(v==='ans'){S.tab='ask';S.askSub='write'}else if(v==='lect'){S.tab='adm';S.adm='lect'}else if(v==='plan'){S.tab='study';S.studySub='record'}else{S.tab='home';S.homeSub='item'}},
  /* 홈 */
@@ -1739,7 +1754,7 @@ const JUMP=[
  ['부엉이 아카이브',[['⑩ 스크랩 (전체 / 질문 / 스크랩 / 태그)',()=>{S.tab='arc'}],['⑩ -1 스크랩 · 태그별 보기',()=>{S.tab='arc';S.scF='태그';S.scTag='#계산실수'}],['⑩ -2 스크랩 · 과목별 정렬',()=>{S.tab='arc';S.scSort='subj';S.scSubj='수학'}],['⑪ 스크랩 · 문항 상세',()=>{S.tab='arc';ACT.scOpen('2')}],['⑫ 스크랩 · OCR 촬영',()=>{S.tab='arc';S.modal={t:'cam',step:0,from:'scrap'}}],['⑬ 오답 정리 · 과목',()=>{S.tab='arc';S.arcSub='wrong';S.sortBy='folder';S.grp='수학 · 미분'}],['⑭ 오답 정리 · 태그',()=>{S.tab='arc';S.arcSub='wrong';S.sortBy='tag';S.grp='#계산실수'}],['⑮ 오답 정리 · 세부 (메모)',()=>{S.tab='arc';S.arcSub='wrong';ACT.wdOpen(1);S.wdTab='memo'}],['⑯ 오답 정리 · 세부 (필기)',()=>{S.tab='arc';S.arcSub='wrong';ACT.wdOpen(1);S.wdTab='draw'}],['⑰ 오답 플래시',()=>{S.tab='arc';S.arcSub='wrong';S.grp='수학 · 미분';ACT.flashStart()}]]],
  ['질문하기',[['⑱ 문항 검색',()=>{S.tab='ask';S.pick={s:'수학',c:'서바이벌',r:24,n:14}}],['⑲ 문항 세부 (원본 · 해설 · 답변 요약)',()=>{S.tab='ask';S.askD={s:'수학',c:'서바이벌',r:24,n:14,qi:0}}],['⑳ 문항 질문 (성적에서 자동 입력)',()=>{goAsk('수학','서바이벌',24,21)}],['㉑ 이번 주 인기 문항 (우측 상단 펼침)',()=>{S.tab='ask';S.popOpen=true}],['⑱ -1 문항 검색 첫 화면',()=>{S.tab='ask'}]]],
  ['부엉이 학습실',[['㉒ 학습 기록 (강의 · 스케줄 + 실시간 학습 시간)',()=>{S.tab='study'}],['㉒ -1 바로 시작하기 · 측정 중',()=>{S.tab='study';S.tm={run:true,sec:1500,start:NOW}}],['㉒ -2 측정 종료 → 기존 일정 선택 / 새 일정 입력',()=>{S.tab='study';S.tm={run:false,sec:1500,start:NOW};S.modal={t:'assign',sel:'p3',ns:'수학',nt:'',star:4}}],['㉒ -3 학습 기록 · 주간',()=>{S.tab='study';S.calV='week'}],['㉒ -4 학습 기록 · 월간',()=>{S.tab='study';S.calV='month'}],['㉒ -5 스케줄 · 과목 정렬',()=>{S.tab='study';S.schSort='subj'}],['㉓ 학습 기록 · 일정 추가',()=>{S.tab='study';ACT.addPlan()}],['㉕ 과목별 분석 (콘텐츠 유형 + 그래프)',()=>{S.tab='study';S.studySub='ana'}],['㉖ 과목별 분석 · 자세히 보기 (콘텐츠 분석)',()=>{S.tab='study';S.studySub='ana';S.modal={t:'cana',s:'수학'}}]]],
- ['행정 (메인)',[['⓪ 행정 홈 (앱 첫 화면)',()=>{S.tab='adm';S.adm='home'}],['㉗ 공지사항',()=>{S.tab='adm'}],['㉘ 상담 · 담임 · 학습 매니저',()=>{S.tab='adm';S.adm='c-tch'}],['㉙ 상담 · TA · SA Meet (선택)',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=null}],['㉙ -1 TA · SA Meet · 시간 선택',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=0}],['㉚ 생활 · 출결 / 문의',()=>{S.tab='adm';S.adm='att'}],['㉛ 생활 · 선택특강 신청',()=>{S.tab='adm';S.adm='lect'}],['㉜ 생활 · 시간표',()=>{S.tab='adm';S.adm='tt'}],['㉝ 생활 · 급식',()=>{S.tab='adm';S.adm='meal'}],['㉞ 생활 · 벌점',()=>{S.tab='adm';S.adm='pen'}],['㉟ 생활 · 리클래스 수강',()=>{S.tab='adm';S.adm='re'}]]],
+ ['행정 (메인)',[['⓪ 행정 홈 (앱 첫 화면)',()=>{S.tab='adm';S.adm='home'}],['㉗ 공지사항',()=>{S.tab='adm'}],['㉘ 상담 · 담임 · 학습 매니저',()=>{S.tab='adm';S.adm='c-tch'}],['㉙ 상담 · TA · SA Meet (선택)',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=null}],['㉙ -1 TA · SA Meet · 시간 선택',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=0}],['㉚ 생활 · 출결 / 벌점',()=>{S.tab='adm';S.adm='att'}],['㉛ 생활 · 선택특강 신청',()=>{S.tab='adm';S.adm='lect'}],['㉜ 생활 · 시간표',()=>{S.tab='adm';S.adm='tt'}],['㉝ 생활 · 급식',()=>{S.tab='adm';S.adm='meal'}],['㉞ 생활 · 리클래스 수강',()=>{S.tab='adm';S.adm='re'}],['㉟ 생활 · 문의 / FAQ',()=>{S.tab='adm';S.adm='faq';S.faq=0}]]],
  ['공통',[['알림 (전체 앱 통합)',()=>{S.side='noti'}],['설정',()=>{S.side='settings'}]]],
 ];
 const BASE=JSON.stringify({tab:'home',homeSub:'item',hSubj:'전체',gView:'report',gSel:'m-sv-24',wrongOnly:false,arcSub:'scrap',scF:'전체',askSub:'search',studySub:'record',anaSub:'subj',adm:'notice',admD:null});
