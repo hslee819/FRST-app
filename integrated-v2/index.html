@@ -663,6 +663,10 @@ input,textarea,select{font:inherit;color:inherit}
 
 .acard .av.g{background:none;width:auto;display:flex}.acard .av.g i{width:30px;height:30px;border-radius:50%;background:var(--bg2);border:2px solid #fff;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800}.acard .av.g i:first-child{margin-left:0}
 .av1{width:40px;height:40px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:800;margin-right:12px;flex:none}
+
+.adh{display:flex;align-items:center;gap:14px;padding:0 40px;height:72px;flex:none}
+.adh h2{font-size:22px;font-weight:800}.adh p{font-size:12.5px;margin-top:3px}
+.abk{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:#fff;flex:none}
 </style>
 </head>
 <body>
@@ -1302,9 +1306,9 @@ function admHome(){
 function adm(){
  if(S.adm==='home')return admHome();
  const label=ADM.flatMap(g=>g[1]).find(x=>x[0]===S.adm)[1];
- return header()+snav([['x','행정']],'x','noop',`<span class="muted" style="font-size:12px">57285288 / 임시관 / 1 / 2</span>`)+`<div class="main">
- <div class="panel amenu"><button class="ahm" data-a="admGo" data-v="home">${I.l} 행정 홈</button>${ADM.map(([h,l])=>`<div class="h">${h}</div>${l.map(([k,t])=>`<button class="${S.adm===k?'on':''}" data-a="adm" data-v="${k}">${t}${k==='lect'||k==='notice'?'<span class="tag t-red" style="margin-left:auto">N</span>':''}</button>`).join('')}`).join('')}</div>
- <div class="panel col" style="flex:1;gap:0"><div class="ph" style="height:58px"><h4 style="font-size:17px">${label}</h4></div><div class="scroll" style="flex:1;padding:0 20px 18px">${admBody()}</div></div></div>`;
+ const DESC={notice:'재종 행정팀 공지 · 필독 공지는 맨 위에 고정돼요','c-life':'생활 · 출결 · 학부모 소통 상담을 예약해요','c-study':'학습 계획 · 성적 상담을 예약해요','c-ta':'과목별 TA를 고른 뒤 1:1 질의 시간을 예약해요','c-sa':'입시 SA를 고른 뒤 지원 전략 상담을 예약해요',pen:'누적 벌점과 상점 내역을 확인해요',att:'출결 현황 확인 및 결석 · 지각을 신청해요',lect:'이번 주 선택특강을 신청하고 취소해요',tt:'이번 학기 재종 시간표를 확인해요',meal:'오늘의 조식 · 중식 · 석식 메뉴예요',re:'놓친 강의를 다시 수강해요'};
+ return header()+`<div class="adh"><button class="abk" data-a="admGo" data-v="home">${I.l}</button><div><h2>${label}</h2><p class="muted">${DESC[S.adm]||''}</p></div><span class="muted" style="margin-left:auto;font-size:12px">57285288 / 임시관 / 1 / 2</span></div><div class="main">
+ <div class="panel col" style="flex:1;gap:0"><div class="scroll" style="flex:1;padding:${S.adm==='tt'?'0':'20px 28px 22px'}">${admBody()}</div></div></div>`;
 }
 function admBody(){
  const k=S.adm;
