@@ -729,7 +729,7 @@ input,textarea,select{font:inherit;color:inherit}
 .kcol .kdh{display:flex;align-items:baseline;gap:6px;padding:8px 10px;background:#f6f6f8;border-bottom:1px solid #eee}
 .kcol .kdh small{font-size:11px;color:#888;font-weight:700}.kcol .kdh b{font-size:15px}.kcol .kdh.su small,.kcol .kdh.su b{color:#e5484d}
 .kcol .kdh em{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#2563eb;border-radius:9px;padding:1px 7px;margin-left:auto}
-.kcol.td{background:#eff5ff}.kcol.td .kdh{background:#2563eb}.kcol.td .kdh small,.kcol.td .kdh b{color:#fff}.kcol.td .kdh em{background:#fff;color:#2563eb}
+.kcol.td{background:#fff;position:relative}.kcol.td::after{content:"";position:absolute;inset:0;border:2px solid #2563eb;pointer-events:none;z-index:2}.kcol.td .kdh{background:#fff}.kcol.td .kdh small,.kcol.td .kdh b{color:#2563eb}.kcol.td .kdh em{background:#2563eb;color:#fff}
 .kcol.x{opacity:.35}
 .kl{padding:8px 6px;display:flex;flex-direction:column;gap:6px;overflow:auto}
 .kl p{font-size:11.5px;line-height:1.35;padding:5px 7px;border-left:3px solid #111;background:#fafafa;border-radius:0 4px 4px 0}
@@ -764,7 +764,7 @@ input,textarea,select{font:inherit;color:inherit}
 .kl p.ki span{margin-right:4px}.kl p.ki em{font-style:normal}
 .kcol .kdh em[data-a]{cursor:pointer;display:inline-flex;align-items:center;gap:1px;padding:1px 4px 1px 7px}.kcol .kdh em svg{width:11px;height:11px}
 .kcol.td .kl{padding:8px 10px;gap:2px}
-.kcol.td .kl p.ki{display:flex;flex-direction:row;align-items:center;gap:8px;padding:6px 6px 6px 16px;font-size:12.5px;color:#111;border-bottom:1px solid #dfe8f7}
+.kcol.td .kl p.ki{display:flex;flex-direction:row;align-items:center;gap:8px;padding:6px 6px 6px 16px;font-size:12.5px;color:#111;border-bottom:1px solid #eef0f3}
 .kcol.td .kl p.ki:last-child{border-bottom:0}
 .kcol.td .kl p.ki span{flex:none;width:78px;font-size:11px;color:#666;margin:0}
 .kcol.td .kl p.ki em{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -962,7 +962,7 @@ const ANA={
 
 /* 행정 */
 const NOTICE=[
- {t:'11월 3주차 선택특강 신청 안내',d:'11. 02',must:true,b:'11월 3주차 선택특강 신청이 11월 4일(수) 22:00에 마감됩니다. 행정 > 생활 > 선택특강 신청에서 신청해 주세요.'},
+ {t:'11월 3주차 선택특강 신청 안내',d:'11. 02',must:true,b:'11월 3주차 선택특강 신청이 11월 4일(수) 22:00에 마감됩니다. 홈 > 선택특강 신청에서 신청해 주세요.'},
  {t:'수능 대비 생활 수칙 및 반입 금지 물품 안내',d:'11. 01',must:true,b:'수능 당일 반입 금지 물품과 생활 수칙을 안내드립니다. 전자기기는 1교시 전 감독관에게 제출해야 합니다.'},
  {t:'11월 급식 메뉴 변경 안내',d:'10. 30',b:'11월 5일(목) 중식 메뉴가 변경되었습니다.'},
  {t:'임시관 자습실 좌석 재배치 안내',d:'10. 28',b:'11월 9일(월)부터 자습실 좌석이 재배치됩니다.'},
@@ -991,7 +991,7 @@ const S={tab:'adm',
 function header(){return `<div class="hdr"><div class="who"><b>이현서 님</b><small>임시관 &nbsp;· 서울대 공학계열</small></div>
  <div class="dday">대학수학능력시험 <b>D-17</b><div class="l2">하반기 콘텐츠 배부완료도 <span class="bar"><i style="width:68%"></i></span><b>68%</b></div></div>
  <div class="rt"><button class="cic" data-a="noti">${I.bell}<i class="dot"></i></button><button class="cic" data-a="settings">${I.gear}</button></div></div>`}
-const TABS=[['adm','행정',I.tAdmin],['home','콘텐츠',I.tHome],['arc','부엉이 아카이브',I.tArc],['ask','질문하기',I.tAsk],['study','부엉이 학습실',I.tStudy]];
+const TABS=[['adm','홈',I.tHome],['home','콘텐츠',I.tAdmin],['arc','부엉이 아카이브',I.tArc],['ask','질문하기',I.tAsk],['study','부엉이 학습실',I.tStudy]];
 function lcall(){if(S.tab!=='adm')return '';return `${S.lc?'<div class="lcdim" data-a="lcT"></div>':''}<div class="lcw">${S.lc?`<div class="lcm">${[['결석','결석 / 지각 신청'],['외출','외출 신청'],['조퇴','조퇴 신청'],['문의','문의 신청']].map(([k,t])=>`<button data-a="lcGo" data-v="${k}">${t}</button>`).join('')}</div>`:''}<button class="lcb ${S.lc?'on':''}" data-a="lcT">${S.lc?'✕ 닫기':`${I.call0} Library 바로 Call`}</button></div>`}
 function tabbar(){return lcall()+`<div class="tabbar">${TABS.map(([k,t,ic])=>`<button class="tb ${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ic}${t}${k==='adm'?'<span class="nb">2</span>':''}</button>`).join('')}</div>`}
 function snav(list,cur,act,right){return `<div class="snav">${list.map(([k,t])=>`<button class="vt ${cur===k?'on':''}" data-a="${act}" data-v="${k}">${t}</button>`).join('')}<div class="r">${right||''}</div></div>`}
@@ -1449,7 +1449,7 @@ function adm(){
  const label=ADM.flatMap(g=>g[1]).find(x=>x[0]===S.adm)[1];
  const sub=S.adm==='notice'&&S.admD!=null?NOTICE[S.admD].t:MEETS[S.adm]&&S.cs.pick!=null?MEETS[S.adm][S.cs.pick][0]+' '+MEETS[S.adm][S.cs.pick][4]:null;
  const DESC={notice:'재종 행정팀 공지 · 필독 공지는 맨 위에 고정돼요','c-tch':'담임 선생님 또는 학습 매니저를 고른 뒤 상담을 예약해요','c-study':'학습 계획 · 성적 상담을 예약해요','c-meet':'TA 또는 SA를 고른 뒤 상담 시간을 예약해요',pen:'누적 벌점과 상점 내역을 확인해요',att:'출결 현황 · 결석 · 지각 신청과 벌점 · 상점 내역을 확인해요',faq:'자주 묻는 질문을 확인하고 행정팀에 1:1 문의해요',lect:'이번 주 선택특강을 신청하고 취소해요',tt:'이번 학기 재종 시간표를 확인해요',meal:'오늘의 조식 · 중식 · 석식 메뉴예요',re:'놓친 강의를 다시 수강해요'};
- return header()+`<div class="adh"><button class="abk" data-a="admGo" data-v="home">${I.l}</button><div><div class="crumb"><button data-a="admGo" data-v="home">행정</button>${I.chev}${sub?`<button data-a="${S.adm==='notice'?'admD':'csPick'}" data-v="-1">${label}</button>${I.chev}<b>${sub}</b>`:`<b>${label}</b>`}</div><h2>${label}</h2><p class="muted">${DESC[S.adm]||''}</p></div><span class="muted" style="margin-left:auto;font-size:12px">57285288 / 임시관 / 1 / 2</span></div><div class="main">
+ return header()+`<div class="adh"><button class="abk" data-a="admGo" data-v="home">${I.l}</button><div><div class="crumb"><button data-a="admGo" data-v="home">홈</button>${I.chev}${sub?`<button data-a="${S.adm==='notice'?'admD':'csPick'}" data-v="-1">${label}</button>${I.chev}<b>${sub}</b>`:`<b>${label}</b>`}</div><h2>${label}</h2><p class="muted">${DESC[S.adm]||''}</p></div><span class="muted" style="margin-left:auto;font-size:12px">57285288 / 임시관 / 1 / 2</span></div><div class="main">
  <div class="panel col" style="flex:1;gap:0"><div class="scroll" style="flex:1;padding:${S.adm==='tt'?'0':'20px 28px 22px'}">${admBody()}</div></div></div>`;
 }
 function admBody(kk){
@@ -1495,7 +1495,7 @@ function modalBox(inner,w){return `<div class="dim" data-a="mClose"></div><div c
 function overlay(){
  const M=S.modal;
  if(S.side==='noti')return `<div class="dim" data-a="sClose"></div><div class="side"><h3>알림</h3><p class="muted" style="font-size:11.5px;padding:0 22px 12px">모든 알림을 한 앱에서 한 번에 받아요</p><div class="scroll" style="flex:1">
-  ${[['m-sv-25-up','성적','수학 서바이벌 24회 성적이 업로드되었어요','홈 > 성적에서 정오표와 등급컷을 확인하세요 · 방금',I.tHome],['ans','질문하기','수학 서바이벌 24회 21번 질문에 답변이 달렸어요','최현우 TA · 10분 전',I.tAsk],['lect','행정','선택특강 신청 마감 D-1','[수학] 미적분 킬러 문항 특강 잔여 3석 · 1시간 전',I.tAdmin],['plan','부엉이 학습실','오늘 계획한 일정 4개가 남았어요','영어 듣기 + 독해 20문항 13:00 · 3시간 전',I.tStudy],['new','홈','새 콘텐츠 5개가 배부되었어요','국어 월례고사 10회 외 4개 · 어제',I.tHome]].map(([k,c,t,s,ic],i)=>`<button class="nitem ${i<2?'new':''}" data-a="notiGo" data-v="${k}"><span class="ic">${ic.replace(/width="24" height="24"/,'width="16" height="16"')}</span><div><small style="margin:0 0 3px">${c}</small><b>${t}</b><small>${s}</small></div></button>`).join('')}</div></div>`;
+  ${[['m-sv-25-up','성적','수학 서바이벌 24회 성적이 업로드되었어요','콘텐츠 > 성적에서 정오표와 등급컷을 확인하세요 · 방금',I.tHome],['ans','질문하기','수학 서바이벌 24회 21번 질문에 답변이 달렸어요','최현우 TA · 10분 전',I.tAsk],['lect','홈','선택특강 신청 마감 D-1','[수학] 미적분 킬러 문항 특강 잔여 3석 · 1시간 전',I.tAdmin],['plan','부엉이 학습실','오늘 계획한 일정 4개가 남았어요','영어 듣기 + 독해 20문항 13:00 · 3시간 전',I.tStudy],['new','콘텐츠','새 콘텐츠 5개가 배부되었어요','국어 월례고사 10회 외 4개 · 어제',I.tHome]].map(([k,c,t,s,ic],i)=>`<button class="nitem ${i<2?'new':''}" data-a="notiGo" data-v="${k}"><span class="ic">${ic.replace(/width="24" height="24"/,'width="16" height="16"')}</span><div><small style="margin:0 0 3px">${c}</small><b>${t}</b><small>${s}</small></div></button>`).join('')}</div></div>`;
 
  if(S.side==='settings')return `<div class="dim" data-a="sClose"></div><div class="side"><div style="display:flex;align-items:center;padding:0 22px 16px">${I.gear}<b style="font-size:15px;margin-left:8px">설정</b><button data-a="sClose" style="margin-left:auto">${I.x}</button></div>
   ${['목표 대학 변경하기','이용 안내','공지사항','1:1 문의'].map(t=>`<div class="set">${t}<span style="margin-left:auto">${I.chev}</span></div>`).join('')}
@@ -1613,7 +1613,7 @@ const ACT={
   if(r.nobuy){toast('구매하지 않은 콘텐츠예요');return}
   if(r.t!=='모의고사'){const c=ensureContent(r.s,r.n,+b.dataset.n);S.modal={t:'mode',cid:c.id};return}
   D.pop={r:+b.dataset.r,n:b.dataset.n,st}},
- dNoDist:()=>{D.pop=null;toast('배부 문의가 행정 > 문의 / FAQ로 접수됐어요')},
+ dNoDist:()=>{D.pop=null;toast('배부 문의가 홈 > 문의 / FAQ로 접수됐어요')},
  dClose:()=>{D.pop=null},
  dOpen:()=>{const r=ROWS[D.pop.r],c=ensureContent(r.s,r.n,+D.pop.n);D.pop=null;S.modal={t:'mode',cid:c.id}},
  dIn:()=>{D.pop.step='in'},dBack:()=>{D.pop.step=null},
@@ -1634,7 +1634,7 @@ const ACT={
  noti:()=>{S.side='noti'},sClose:()=>{S.side=null},settings:()=>{S.side='settings'},mClose:()=>{S.modal=null},
  lcT:()=>{S.lc=!S.lc},
  lcGo:v=>{S.lc=false;S.modal=v==='문의'?{t:'qForm',k:'콘텐츠'}:{t:'attForm',k:v}},
- qK:v=>{S.modal.k=v},qDone:()=>{S.modal=null;toast('문의가 접수됐어요 · 행정 > 문의 / FAQ에서 확인')},
+ qK:v=>{S.modal.k=v},qDone:()=>{S.modal=null;toast('문의가 접수됐어요 · 홈 > 문의 / FAQ에서 확인')},
  faqT:v=>{S.faq=S.faq===+v?null:+v},
  faqAsk:()=>toast('1:1 문의 작성 화면 (프로토타입)'),
  goSch:()=>{S.side=null;S.tab='study';S.studySub='record'},
@@ -1768,7 +1768,7 @@ const JUMP=[
  ['부엉이 아카이브',[['⑩ 스크랩 (전체 / 질문 / 스크랩 / 태그)',()=>{S.tab='arc'}],['⑩ -1 스크랩 · 태그별 보기',()=>{S.tab='arc';S.scF='태그';S.scTag='#계산실수'}],['⑩ -2 스크랩 · 과목별 정렬',()=>{S.tab='arc';S.scSort='subj';S.scSubj='수학'}],['⑪ 스크랩 · 문항 상세',()=>{S.tab='arc';ACT.scOpen('2')}],['⑫ 스크랩 · OCR 촬영',()=>{S.tab='arc';S.modal={t:'cam',step:0,from:'scrap'}}],['⑬ 오답 정리 · 과목',()=>{S.tab='arc';S.arcSub='wrong';S.sortBy='folder';S.grp='수학 · 미분'}],['⑭ 오답 정리 · 태그',()=>{S.tab='arc';S.arcSub='wrong';S.sortBy='tag';S.grp='#계산실수'}],['⑮ 오답 정리 · 세부 (메모)',()=>{S.tab='arc';S.arcSub='wrong';ACT.wdOpen(1);S.wdTab='memo'}],['⑯ 오답 정리 · 세부 (필기)',()=>{S.tab='arc';S.arcSub='wrong';ACT.wdOpen(1);S.wdTab='draw'}],['⑰ 오답 플래시',()=>{S.tab='arc';S.arcSub='wrong';S.grp='수학 · 미분';ACT.flashStart()}]]],
  ['질문하기',[['⑱ 문항 검색',()=>{S.tab='ask';S.pick={s:'수학',c:'서바이벌',r:24,n:14}}],['⑲ 문항 세부 (원본 · 해설 · 답변 요약)',()=>{S.tab='ask';S.askD={s:'수학',c:'서바이벌',r:24,n:14,qi:0}}],['⑳ 문항 질문 (성적에서 자동 입력)',()=>{goAsk('수학','서바이벌',24,21)}],['㉑ 이번 주 인기 문항 (우측 상단 펼침)',()=>{S.tab='ask';S.popOpen=true}],['⑱ -1 문항 검색 첫 화면',()=>{S.tab='ask'}]]],
  ['부엉이 학습실',[['㉒ 학습 기록 (강의 · 스케줄 + 실시간 학습 시간)',()=>{S.tab='study'}],['㉒ -1 바로 시작하기 · 측정 중',()=>{S.tab='study';S.tm={run:true,sec:1500,start:NOW}}],['㉒ -2 측정 종료 → 기존 일정 선택 / 새 일정 입력',()=>{S.tab='study';S.tm={run:false,sec:1500,start:NOW};S.modal={t:'assign',sel:'p3',ns:'수학',nt:'',star:4}}],['㉒ -3 학습 기록 · 주간',()=>{S.tab='study';S.calV='week'}],['㉒ -4 학습 기록 · 월간',()=>{S.tab='study';S.calV='month'}],['㉒ -5 스케줄 · 과목 정렬',()=>{S.tab='study';S.schSort='subj'}],['㉓ 학습 기록 · 일정 추가',()=>{S.tab='study';ACT.addPlan()}],['㉕ 과목별 분석 (콘텐츠 유형 + 그래프)',()=>{S.tab='study';S.studySub='ana'}],['㉖ 과목별 분석 · 자세히 보기 (콘텐츠 분석)',()=>{S.tab='study';S.studySub='ana';S.modal={t:'cana',s:'수학'}}]]],
- ['행정 (메인)',[['⓪ 행정 홈 (앱 첫 화면)',()=>{S.tab='adm';S.adm='home'}],['㉗ 공지사항',()=>{S.tab='adm'}],['㉘ 상담 · 담임 · 학습 매니저',()=>{S.tab='adm';S.adm='c-tch'}],['㉙ 상담 · TA · SA Meet (선택)',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=null}],['㉙ -1 TA · SA Meet · 시간 선택',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=0}],['㉚ 생활 · 출결 / 벌점',()=>{S.tab='adm';S.adm='att'}],['㉛ 생활 · 선택특강 신청',()=>{S.tab='adm';S.adm='lect'}],['㉜ 생활 · 시간표',()=>{S.tab='adm';S.adm='tt'}],['㉝ 생활 · 급식',()=>{S.tab='adm';S.adm='meal'}],['㉞ 생활 · 리클래스 수강',()=>{S.tab='adm';S.adm='re'}],['㉟ 생활 · 문의 / FAQ',()=>{S.tab='adm';S.adm='faq';S.faq=0}],['㊱ Library 바로 Call (플로팅)',()=>{S.tab='adm';S.adm='home';S.lc=true}]]],
+ ['홈 (메인)',[['⓪ 행정 홈 (앱 첫 화면)',()=>{S.tab='adm';S.adm='home'}],['㉗ 공지사항',()=>{S.tab='adm'}],['㉘ 상담 · 담임 · 학습 매니저',()=>{S.tab='adm';S.adm='c-tch'}],['㉙ 상담 · TA · SA Meet (선택)',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=null}],['㉙ -1 TA · SA Meet · 시간 선택',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=0}],['㉚ 생활 · 출결 / 벌점',()=>{S.tab='adm';S.adm='att'}],['㉛ 생활 · 선택특강 신청',()=>{S.tab='adm';S.adm='lect'}],['㉜ 생활 · 시간표',()=>{S.tab='adm';S.adm='tt'}],['㉝ 생활 · 급식',()=>{S.tab='adm';S.adm='meal'}],['㉞ 생활 · 리클래스 수강',()=>{S.tab='adm';S.adm='re'}],['㉟ 생활 · 문의 / FAQ',()=>{S.tab='adm';S.adm='faq';S.faq=0}],['㊱ Library 바로 Call (플로팅)',()=>{S.tab='adm';S.adm='home';S.lc=true}]]],
  ['공통',[['알림 (전체 앱 통합)',()=>{S.side='noti'}],['설정',()=>{S.side='settings'}]]],
 ];
 const BASE=JSON.stringify({tab:'home',homeSub:'item',hSubj:'전체',gView:'report',gSel:'m-sv-24',wrongOnly:false,arcSub:'scrap',scF:'전체',askSub:'search',studySub:'record',anaSub:'subj',adm:'notice',admD:null});
