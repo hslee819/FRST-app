@@ -760,6 +760,9 @@ input,textarea,select{font:inherit;color:inherit}
 .kl p.ki.c::before{content:'';position:absolute;left:3px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:#2563eb}
 .kl p.ki i{color:#999}
 .kl{gap:6px}
+.kl p.nt,.kl p.ki{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.kl p.ki span{margin-right:4px}.kl p.ki em{font-style:normal}
+.kcol .kdh em[data-a]{cursor:pointer;display:inline-flex;align-items:center;gap:1px;padding:1px 4px 1px 7px}.kcol .kdh em svg{width:11px;height:11px}
 </style>
 </head>
 <body>
@@ -1398,14 +1401,14 @@ function admHome(){
    ${NOTICE.slice(0,3).map((n,i)=>`<button class="anr" data-a="admOpen" data-v="${i}">${n.must?'<span class="tag t-red">필독</span>':'<span class="tag t-gray">일반</span>'}<b>${n.t}</b>${i<2?'<i class="nd"></i>':''}<span class="muted">${n.d}</span>${I.chev}</button>`).join('')}</div>
   <div class="amid">
    <div class="panel awk">${(()=>{const w=S.wk||0,days=[...Array(7)].map((_,k)=>1+w*7+k),W=['일','월','화','수','목','금','토'];
-     return `<div class="wkh"><button class="ca ${w?'':'dis'}" ${w?'data-a="wkNav" data-v="-1"':''}>${I.l}</button><b>11월 ${w+1}주차</b><span class="muted">${days[0]>30?'12.'+(days[0]-30):'11.'+days[0]} ~ ${days[6]>30?'12. '+(days[6]-30):'11. '+days[6]}</span><button class="ca ${w<4?'':'dis'}" ${w<4?'data-a="wkNav" data-v="1"':''}>${I.r}</button><span class="klg"><b>굵은 글씨</b> 공지 일정<i class="c"></i>수업</span><button class="pb" data-a="wkNav" data-v="0">오늘</button></div>
+     return `<div class="wkh"><button class="ca ${w?'':'dis'}" ${w?'data-a="wkNav" data-v="-1"':''}>${I.l}</button><b>11월 ${w+1}주차</b><span class="muted">${days[0]>30?'12.'+(days[0]-30):'11.'+days[0]} ~ ${days[6]>30?'12. '+(days[6]-30):'11. '+days[6]}</span><button class="ca ${w<4?'':'dis'}" ${w<4?'data-a="wkNav" data-v="1"':''}>${I.r}</button><button class="pb" data-a="wkNav" data-v="0">오늘</button></div>
      <div class="wkg">${days.map((d,k)=>{const ok=d<=30,dd=ok?d:d-30,td=ok&&d===3,wk=k===0||k===6,e=ok?ev(d):[];const N=ok?(EV[d]||[]):[];
        const it=[];if(ok){const ci=d-2;if(ci>=0&&ci<=4)clsOf(ci).forEach(([s0,st,en])=>it.push({k:'c',tm:st,t:`${s0==='지구과학I'?'지구':s0==='생활과윤리'?'생윤':s0} ${TEACH[s0][0]}T`,col:SCOL[s0]}));
         if(ci>=0&&ci<=6)plansOf(ci).forEach(p=>it.push({k:'p',tm:p.from,t:p.t,col:SCOL[p.s]||'#888',mk:p.mark}));
         LECT.forEach(l=>{const m=l.when.match(/11\/(\d+)\([^)]*\) (\d+:\d+)/);if(l.on&&m&&+m[1]===d)it.push({k:'p',tm:m[2],t:l.t.replace(/\[|\]/g,'')+' 특강',col:'#3b82f6'})});
         S.cs.done.forEach(x=>{const m=x.t.match(/11\/(\d+) \([^)]*\) (\d+:\d+)/);if(m&&+m[1]===d)it.push({k:'p',tm:m[2],t:'상담 · '+(x.p||'선생님'),col:'#16a34a'})});
         it.sort((x,y)=>x.tm.localeCompare(y.tm))}
-       return `<div class="kcol ${td?'td':''} ${ok?'':'x'}"><div class="kdh ${wk?'su':''}"><small>${W[k]}</small><b>${dd}</b>${td?'<em>오늘</em>':''}</div><div class="kl">${N.map(x=>`<p class="nt ${x[1]}">${x[0]}</p>`).join('')}${N.length&&it.length?'<div class="kgap"></div>':''}${it.map(x=>`<p class="ki ${x.k}" style="--c:${x.col}"><span>${x.tm}</span>${x.t}${x.mk?`<i>${x.mk}</i>`:''}</p>`).join('')}${!N.length&&!it.length&&ok?`<p class="none">${wk?'주말':'일정 없음'}</p>`:''}</div></div>`}).join('')}</div>`})()}</div>
+       return `<div class="kcol ${td?'td':''} ${ok?'':'x'}"><div class="kdh ${wk?'su':''}"><small>${W[k]}</small><b>${dd}</b>${td?`<em data-a="goSch">오늘 ${I.chev}</em>`:''}</div><div class="kl">${N.map(x=>`<p class="nt ${x[1]}" title="${x[0]}">${x[0]}</p>`).join('')}${N.length&&it.length?'<div class="kgap"></div>':''}${it.map(x=>`<p class="ki ${x.k}" style="--c:${x.col}"><span>${x.tm}</span><em>${x.t}</em></p>`).join('')}${!N.length&&!it.length&&ok?`<p class="none">${wk?'주말':'일정 없음'}</p>`:''}</div></div>`}).join('')}</div>`})()}</div>
    <div class="acol">${C.map(([k,t,d,ppl,btn])=>{const x=done(k);return `<button class="panel arow" data-a="admGo" data-v="${k}">${ppl?`<span class="av g">${ppl.slice(0,3).map(m=>`<i>${m[0][0]}</i>`).join('')}</span>`:`<span class="av g"><i style="width:34px;border-radius:8px;font-size:11px">특강</i></span>`}<div style="flex:1;min-width:0"><b>${t}${k==='lect'?' <span class="tag t-red">D-1</span>':''}</b><p class="muted">${x?`<span style="color:#111;font-weight:600">예약됨 · ${x.p?x.p+' · ':''}${x.t}</span>`:d}</p></div><span class="ab2">${I.chev}</span></button>`}).join('')}</div>
   </div>
   <div class="aquick">${Q.map(([k,t])=>`<button data-a="admGo" data-v="${k}">${t}</button>`).join('')}</div>
@@ -1596,6 +1599,7 @@ const ACT={
  tab:v=>{S.tab=v;S.wd=null;S.askD=null},
  noop:()=>{},
  noti:()=>{S.side='noti'},sClose:()=>{S.side=null},settings:()=>{S.side='settings'},mClose:()=>{S.modal=null},
+ goSch:()=>{S.side=null;S.tab='study';S.studySub='record'},
  notiGo:v=>{S.side=null;if(v==='m-sv-25-up'){S.tab='home';S.homeSub='grade';S.gView='report';S.gSel='m-sv-24'}else if(v==='ans'){S.tab='ask';S.askSub='write'}else if(v==='lect'){S.tab='adm';S.adm='lect'}else if(v==='plan'){S.tab='study';S.studySub='record'}else{S.tab='home';S.homeSub='item'}},
  /* 홈 */
  homeSub:v=>{S.homeSub=v;if(v==='grade'&&S.gView==='omr'&&!S.omr)S.gView='report'},hSubj:v=>{S.hSubj=v},
