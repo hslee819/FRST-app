@@ -780,6 +780,14 @@ input,textarea,select{font:inherit;color:inherit}
 .aqt .aqx b{font-size:13.5px;color:#111;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aqt .aqx em{font-style:normal;font-size:11px;color:#777;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aqt>svg{flex:none;color:#aaa}
+.lcw{position:absolute;right:24px;bottom:15px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lcb{height:40px;padding:0 18px;border-radius:20px;background:#111;color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.lcb.on{background:#fff;color:#111;border:1px solid var(--line)}
+.lcm{width:190px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22);overflow:hidden}
+.lcm button{display:block;width:100%;text-align:left;padding:14px 18px;font-size:14px;font-weight:600;color:#222;border-bottom:1px solid #eee}
+.lcm button:last-child{border-bottom:0}.lcm button:hover{background:#f6f6f8}
+.lcdim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:29}
+#jump{right:auto;left:14px}#jump ul{right:auto;left:0}
 </style>
 </head>
 <body>
@@ -808,6 +816,7 @@ const I={
  att0:sv(20,'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',{sw:1.8}),
  re0:sv(20,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',{sw:1.8}),
  faq0:sv(20,'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>',{sw:1.8}),
+ call0:sv(16,'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',{sw:2}),
  chev:sv(14,'<path d="M9 5l7 7-7 7"/>',{sw:2.2}),
  down:sv(12,'<path d="M6 9l6 6 6-6"/>',{sw:2.4}),
  x:sv(20,'<path d="M5 5l14 14M19 5L5 19"/>'),
@@ -983,7 +992,8 @@ function header(){return `<div class="hdr"><div class="who"><b>이현서 님</b>
  <div class="dday">대학수학능력시험 <b>D-17</b><div class="l2">하반기 콘텐츠 배부완료도 <span class="bar"><i style="width:68%"></i></span><b>68%</b></div></div>
  <div class="rt"><button class="cic" data-a="noti">${I.bell}<i class="dot"></i></button><button class="cic" data-a="settings">${I.gear}</button></div></div>`}
 const TABS=[['adm','행정',I.tAdmin],['home','콘텐츠',I.tHome],['arc','부엉이 아카이브',I.tArc],['ask','질문하기',I.tAsk],['study','부엉이 학습실',I.tStudy]];
-function tabbar(){return `<div class="tabbar">${TABS.map(([k,t,ic])=>`<button class="tb ${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ic}${t}${k==='adm'?'<span class="nb">2</span>':''}</button>`).join('')}</div>`}
+function lcall(){if(S.tab!=='adm')return '';return `${S.lc?'<div class="lcdim" data-a="lcT"></div>':''}<div class="lcw">${S.lc?`<div class="lcm">${[['결석','결석 / 지각 신청'],['외출','외출 신청'],['조퇴','조퇴 신청'],['문의','문의 신청']].map(([k,t])=>`<button data-a="lcGo" data-v="${k}">${t}</button>`).join('')}</div>`:''}<button class="lcb ${S.lc?'on':''}" data-a="lcT">${S.lc?'✕ 닫기':`${I.call0} Library 바로 Call`}</button></div>`}
+function tabbar(){return lcall()+`<div class="tabbar">${TABS.map(([k,t,ic])=>`<button class="tb ${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ic}${t}${k==='adm'?'<span class="nb">2</span>':''}</button>`).join('')}</div>`}
 function snav(list,cur,act,right){return `<div class="snav">${list.map(([k,t])=>`<button class="vt ${cur===k?'on':''}" data-a="${act}" data-v="${k}">${t}</button>`).join('')}<div class="r">${right||''}</div></div>`}
 function subjTabs(cur,act,withAll){return `<div class="stabs">${(withAll?['전체',...SUBJ]:SUBJ).map(s=>`<button class="stab ${cur===s?'on':''}" data-a="${act}" data-v="${s}">${s}</button>`).join('')}</div>`}
 const stTag={new:'<span class="tag t-red">미응시</span>',study:'<span class="tag t-yel">학습 완료</span>',graded:'<span class="tag t-dark">채점 완료</span>',plan:'<span class="tag t-gray">배부 예정</span>'};
@@ -1566,7 +1576,8 @@ function overlay(){
   <div class="fl" style="margin-top:16px">목표 대학</div><div class="sel">서울대 공학계열 <span style="margin-left:auto">${I.down}</span></div>
   <div class="fl">알림</div>${[['성적 업로드',true],['질문 답변',true],['학습 일정 시작',true],['행정 공지 · 신청 마감',true],['함께 공부하는 부엉이',false]].map(([t,on])=>`<div style="display:flex;align-items:center;height:38px;font-size:13px">${t}<span style="margin-left:auto;width:40px;height:22px;border-radius:11px;background:${on?'#111':'#ddd'};position:relative"><i style="position:absolute;top:2px;${on?'right':'left'}:2px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>`).join('')}
   <p class="muted" style="font-size:11.5px;margin-top:10px">기존 6개 앱의 로그인 · 알림 설정을 한 곳에서 관리해요</p>`,440);
- if(M.t==='attForm')return modalBox(`<h3>결석 / 지각 신청</h3><div class="fl" style="margin-top:16px">구분</div><div style="display:flex;gap:6px">${['결석','지각','조퇴','외출'].map((t,i)=>`<button class="chip ${M.k===t?'on':''}" data-a="attK" data-v="${t}">${t}</button>`).join('')}</div><div class="fl">날짜</div><input class="inp" value="2026. 11. 05 (목)"><div class="fl">사유</div><textarea class="ta" style="height:80px">병원 진료 (오전)</textarea><div class="btns"><button data-a="mClose">취소</button><button class="k" data-a="attDone">신청</button></div>`,440);
+ if(M.t==='qForm')return modalBox(`<h3>문의 신청</h3><div class="fl" style="margin-top:16px">유형</div><div style="display:flex;gap:6px">${['콘텐츠','출결','시설','기타'].map(t=>`<button class="chip ${M.k===t?'on':''}" data-a="qK" data-v="${t}">${t}</button>`).join('')}</div><div class="fl">제목</div><input class="inp" placeholder="문의 제목을 입력해 주세요"><div class="fl">내용</div><textarea class="ta" style="height:90px" placeholder="문의 내용을 적어 주세요"></textarea><div class="btns"><button data-a="mClose">취소</button><button class="k" data-a="qDone">신청</button></div>`,440);
+ if(M.t==='attForm')return modalBox(`<h3>${M.k==='외출'||M.k==='조퇴'?M.k+' 신청':'결석 / 지각 신청'}</h3><div class="fl" style="margin-top:16px">구분</div><div style="display:flex;gap:6px">${['결석','지각','조퇴','외출'].map((t,i)=>`<button class="chip ${M.k===t?'on':''}" data-a="attK" data-v="${t}">${t}</button>`).join('')}</div><div class="fl">날짜</div><input class="inp" value="2026. 11. 05 (목)"><div class="fl">사유</div><textarea class="ta" style="height:80px">병원 진료 (오전)</textarea><div class="btns"><button data-a="mClose">취소</button><button class="k" data-a="attDone">신청</button></div>`,440);
  if(M.t==='video')return `<div class="dim" data-a="mClose"></div><div class="modal" style="width:720px;padding:0;overflow:hidden;background:#111"><div style="height:380px;display:flex;align-items:center;justify-content:center;color:#fff;flex-direction:column;gap:10px">${I.play}<span style="font-size:13px;color:#aaa">[수학] 미적분 기출 분석 3강 · 리클래스</span></div><div style="height:4px;background:#333"><i style="display:block;height:100%;width:12%;background:#f2352b"></i></div><div style="display:flex;padding:12px 18px;color:#ddd;font-size:12px">05:02 / 42:00<button data-a="mClose" style="margin-left:auto;color:#fff">닫기</button></div></div>`;
  return '';
 }
@@ -1621,6 +1632,9 @@ const ACT={
  tab:v=>{S.tab=v;S.wd=null;S.askD=null},
  noop:()=>{},
  noti:()=>{S.side='noti'},sClose:()=>{S.side=null},settings:()=>{S.side='settings'},mClose:()=>{S.modal=null},
+ lcT:()=>{S.lc=!S.lc},
+ lcGo:v=>{S.lc=false;S.modal=v==='문의'?{t:'qForm',k:'콘텐츠'}:{t:'attForm',k:v}},
+ qK:v=>{S.modal.k=v},qDone:()=>{S.modal=null;toast('문의가 접수됐어요 · 행정 > 문의 / FAQ에서 확인')},
  faqT:v=>{S.faq=S.faq===+v?null:+v},
  faqAsk:()=>toast('1:1 문의 작성 화면 (프로토타입)'),
  goSch:()=>{S.side=null;S.tab='study';S.studySub='record'},
@@ -1711,7 +1725,7 @@ const ACT={
  calSel:v=>{S.calSel=+v},wkNav:v=>{S.wk=+v===0?0:Math.max(0,Math.min(4,(S.wk||0)+ +v))},adm:v=>{S.adm=v;S.admD=null;S.cs.slot=null;S.cs.pick=null;S.cs.f=null},admGo:v=>{S.adm=v;S.admD=null;S.cs.slot=null;S.cs.pick=null;S.cs.f=null},csPick:v=>{S.cs.pick=+v<0?null:+v;S.cs.slot=null},csF:v=>{S.cs.f=v},admOpen:v=>{S.adm='notice';S.admD=+v},admD:v=>{S.admD=+v<0?null:+v},
  slot:v=>{S.cs.slot=v},csDone:v=>{if(!S.cs.slot)return;S.cs.done=S.cs.done.filter(x=>x.k!==v);S.cs.done.push({k:v,t:S.cs.slot,p:MEETS[v]?MEETS[v][S.cs.pick][0]+' '+MEETS[v][S.cs.pick][4]:null});S.cs.slot=null;toast('상담 신청 완료 · 확정되면 알림으로 알려드려요')},
  lect:v=>{const l=LECT[+v];l.on=!l.on;l.left+=l.on?-1:1;toast(l.on?'선택특강 신청 완료':'신청을 취소했어요')},
- attForm:()=>{S.modal={t:'attForm',k:'결석'}},attK:v=>{S.modal.k=v},attDone:()=>{S.att=`${S.modal.k} · 2026. 11. 05 (목) · 승인 대기`;S.modal=null},
+ attForm:()=>{S.modal={t:'attForm',k:'결석'}},attK:v=>{S.modal.k=v},attDone:()=>{S.att=`${S.modal.k} · 2026. 11. 05 (목) · 승인 대기`;toast(`${S.modal.k} 신청 완료 · 담임 선생님 승인 대기`);S.modal=null},
  reWatch:()=>{S.modal={t:'video'}},
 };
 
@@ -1754,7 +1768,7 @@ const JUMP=[
  ['부엉이 아카이브',[['⑩ 스크랩 (전체 / 질문 / 스크랩 / 태그)',()=>{S.tab='arc'}],['⑩ -1 스크랩 · 태그별 보기',()=>{S.tab='arc';S.scF='태그';S.scTag='#계산실수'}],['⑩ -2 스크랩 · 과목별 정렬',()=>{S.tab='arc';S.scSort='subj';S.scSubj='수학'}],['⑪ 스크랩 · 문항 상세',()=>{S.tab='arc';ACT.scOpen('2')}],['⑫ 스크랩 · OCR 촬영',()=>{S.tab='arc';S.modal={t:'cam',step:0,from:'scrap'}}],['⑬ 오답 정리 · 과목',()=>{S.tab='arc';S.arcSub='wrong';S.sortBy='folder';S.grp='수학 · 미분'}],['⑭ 오답 정리 · 태그',()=>{S.tab='arc';S.arcSub='wrong';S.sortBy='tag';S.grp='#계산실수'}],['⑮ 오답 정리 · 세부 (메모)',()=>{S.tab='arc';S.arcSub='wrong';ACT.wdOpen(1);S.wdTab='memo'}],['⑯ 오답 정리 · 세부 (필기)',()=>{S.tab='arc';S.arcSub='wrong';ACT.wdOpen(1);S.wdTab='draw'}],['⑰ 오답 플래시',()=>{S.tab='arc';S.arcSub='wrong';S.grp='수학 · 미분';ACT.flashStart()}]]],
  ['질문하기',[['⑱ 문항 검색',()=>{S.tab='ask';S.pick={s:'수학',c:'서바이벌',r:24,n:14}}],['⑲ 문항 세부 (원본 · 해설 · 답변 요약)',()=>{S.tab='ask';S.askD={s:'수학',c:'서바이벌',r:24,n:14,qi:0}}],['⑳ 문항 질문 (성적에서 자동 입력)',()=>{goAsk('수학','서바이벌',24,21)}],['㉑ 이번 주 인기 문항 (우측 상단 펼침)',()=>{S.tab='ask';S.popOpen=true}],['⑱ -1 문항 검색 첫 화면',()=>{S.tab='ask'}]]],
  ['부엉이 학습실',[['㉒ 학습 기록 (강의 · 스케줄 + 실시간 학습 시간)',()=>{S.tab='study'}],['㉒ -1 바로 시작하기 · 측정 중',()=>{S.tab='study';S.tm={run:true,sec:1500,start:NOW}}],['㉒ -2 측정 종료 → 기존 일정 선택 / 새 일정 입력',()=>{S.tab='study';S.tm={run:false,sec:1500,start:NOW};S.modal={t:'assign',sel:'p3',ns:'수학',nt:'',star:4}}],['㉒ -3 학습 기록 · 주간',()=>{S.tab='study';S.calV='week'}],['㉒ -4 학습 기록 · 월간',()=>{S.tab='study';S.calV='month'}],['㉒ -5 스케줄 · 과목 정렬',()=>{S.tab='study';S.schSort='subj'}],['㉓ 학습 기록 · 일정 추가',()=>{S.tab='study';ACT.addPlan()}],['㉕ 과목별 분석 (콘텐츠 유형 + 그래프)',()=>{S.tab='study';S.studySub='ana'}],['㉖ 과목별 분석 · 자세히 보기 (콘텐츠 분석)',()=>{S.tab='study';S.studySub='ana';S.modal={t:'cana',s:'수학'}}]]],
- ['행정 (메인)',[['⓪ 행정 홈 (앱 첫 화면)',()=>{S.tab='adm';S.adm='home'}],['㉗ 공지사항',()=>{S.tab='adm'}],['㉘ 상담 · 담임 · 학습 매니저',()=>{S.tab='adm';S.adm='c-tch'}],['㉙ 상담 · TA · SA Meet (선택)',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=null}],['㉙ -1 TA · SA Meet · 시간 선택',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=0}],['㉚ 생활 · 출결 / 벌점',()=>{S.tab='adm';S.adm='att'}],['㉛ 생활 · 선택특강 신청',()=>{S.tab='adm';S.adm='lect'}],['㉜ 생활 · 시간표',()=>{S.tab='adm';S.adm='tt'}],['㉝ 생활 · 급식',()=>{S.tab='adm';S.adm='meal'}],['㉞ 생활 · 리클래스 수강',()=>{S.tab='adm';S.adm='re'}],['㉟ 생활 · 문의 / FAQ',()=>{S.tab='adm';S.adm='faq';S.faq=0}]]],
+ ['행정 (메인)',[['⓪ 행정 홈 (앱 첫 화면)',()=>{S.tab='adm';S.adm='home'}],['㉗ 공지사항',()=>{S.tab='adm'}],['㉘ 상담 · 담임 · 학습 매니저',()=>{S.tab='adm';S.adm='c-tch'}],['㉙ 상담 · TA · SA Meet (선택)',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=null}],['㉙ -1 TA · SA Meet · 시간 선택',()=>{S.tab='adm';S.adm='c-meet';S.cs.pick=0}],['㉚ 생활 · 출결 / 벌점',()=>{S.tab='adm';S.adm='att'}],['㉛ 생활 · 선택특강 신청',()=>{S.tab='adm';S.adm='lect'}],['㉜ 생활 · 시간표',()=>{S.tab='adm';S.adm='tt'}],['㉝ 생활 · 급식',()=>{S.tab='adm';S.adm='meal'}],['㉞ 생활 · 리클래스 수강',()=>{S.tab='adm';S.adm='re'}],['㉟ 생활 · 문의 / FAQ',()=>{S.tab='adm';S.adm='faq';S.faq=0}],['㊱ Library 바로 Call (플로팅)',()=>{S.tab='adm';S.adm='home';S.lc=true}]]],
  ['공통',[['알림 (전체 앱 통합)',()=>{S.side='noti'}],['설정',()=>{S.side='settings'}]]],
 ];
 const BASE=JSON.stringify({tab:'home',homeSub:'item',hSubj:'전체',gView:'report',gSel:'m-sv-24',wrongOnly:false,arcSub:'scrap',scF:'전체',askSub:'search',studySub:'record',anaSub:'subj',adm:'notice',admD:null});
