@@ -784,6 +784,23 @@ input,textarea,select{font:inherit;color:inherit}
 .it b{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it small{font-size:10.5px;color:#888}
 .it .tr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
 .it em{font-style:normal;font-size:10px;font-weight:700;border-radius:8px;padding:2px 9px}.it em.dn{background:#e6e9ef;color:#666}.it em.td{background:#2563eb;color:#fff}.it em.up{background:#dbe6ff;color:#2563eb}
+
+.me3{display:flex;align-items:center;gap:12px}.me3 .avt{width:46px;height:46px;border-radius:50%;background:#dfe6f5;color:var(--nv);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.me3 h1{font-size:24px;font-weight:800;letter-spacing:-.6px}.me3 p{font-size:12px;color:#777;margin-top:2px}
+.dday3{display:flex;gap:10px;margin:12px 0}
+.dday3>div{flex:1;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column}
+.dday3 small{font-size:11px;opacity:.75}.dday3 b{font-size:22px;font-weight:900;margin:2px 0}.dday3 span{font-size:11.5px;opacity:.8}
+.dday3 .dt{background:#fff;color:#111}.dday3 .dv{background:var(--nv);color:#fff}
+.tt3{background:#fff;border-radius:22px;padding:14px 14px 10px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;margin-bottom:12px}
+.tt3 .ch{margin-bottom:6px}
+.pr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;position:relative}
+.pr .pn{width:20px;font-size:12px;font-weight:800;color:#999;text-align:center}.pr .ptm{font-size:10px;color:#999;line-height:1.3;width:34px}
+.pr .pb2{width:4px;height:30px;border-radius:2px;flex:none}
+.pr b{font-size:13px;display:block}.pr small{font-size:10.5px;color:#888}
+.pr.past{opacity:.45}
+.pr.cur{background:var(--nv)}.pr.cur .pn,.pr.cur .ptm,.pr.cur b,.pr.cur small{color:#fff}.pr.cur .pb2{background:#fff!important}
+.pr em{font-style:normal;font-size:10px;font-weight:700;background:#fff;color:var(--nv);border-radius:8px;padding:2px 8px;margin-left:auto}
+.tiles .tile{height:78px}
 </style>
 </head>
 <body>
@@ -1422,14 +1439,14 @@ function admHome(){
  return `<div class="d3">
  <div class="d3top"><div class="brand">시대인재<b>N</b><span>전용</span></div>
   <div class="d3nav">${[['home','대시보드'],['notice','공지사항'],['c-tch','상담'],['tt','시간표']].map(([k,t])=>`<button class="${k==='home'?'on':''}" data-a="admGo" data-v="${k}">${t}</button>`).join('')}</div>
-  <div class="d3me"><div><b>이현서</b><small>임시관 · 57285288</small></div><span class="avt">이</span><button class="cic" data-a="noti">${I.bell}<i class="dot"></i></button><button class="cic" data-a="settings">${I.gear}</button></div></div>
+  <div class="d3me"><button class="cic" data-a="noti">${I.bell}<i class="dot"></i></button><button class="cic" data-a="settings">${I.gear}</button></div></div>
  <div class="d3g">
   <div class="d3l">
-   <h1>안녕하세요, 현서님!</h1><p class="hi">오늘도 몰입하는 하루 보내세요</p>
-   <div class="hero"><div class="cal3"><div class="rings"><i></i><i></i></div><div class="ctop">11월</div><div class="cbody"><b>3</b><span>화요일</span></div></div>
-    <div class="float"><small>대학수학능력시험</small><b>D-17</b><div class="bar"><i style="width:${Math.round((1-17/100)*100)}%"></i></div><span>11월 19일 (목)</span></div>
-    <div class="float2"><small>오늘 출결</small><b>08:02 입실</b><span class="ok">정상 출석</span></div></div>
-   <div class="tiles">${[['tt','오늘 시간표','1교시 국어'],['meal','오늘 급식','카레라이스'],['pen','벌점','누적 3점']].map(([k,t,v],i)=>`<button class="tile ${i===1?'g':''}" data-a="admGo" data-v="${k}"><small>${t}</small><b>${v}</b>${I.chev}</button>`).join('')}</div>
+   <div class="me3"><span class="avt">이</span><div><h1>이현서</h1><p>57285288 / 임시관 / 1 / 2 · 서울대 공학계열</p></div></div>
+   <div class="dday3"><div class="dt"><small>오늘</small><b>11월 3일</b><span>화요일</span></div><div class="dv"><small>대학수학능력시험</small><b>D-17</b><span>11월 19일 (목)</span></div></div>
+   <div class="tt3"><div class="ch"><h4>오늘 시간표</h4><button class="arr" data-a="admGo" data-v="tt">${I.chev}</button></div>
+    ${PER.filter(p=>p[1]).map(([n,a,b])=>{const sj=TT6[n][1],t=TEACH[sj],m=20*60,st=toM(a),en=toM(b),cur=m>=st&&m<en,past=m>=en;return `<div class="pr ${cur?'cur':''} ${past?'past':''}"><span class="pn">${n}</span><span class="ptm">${a}<br>${b}</span>${t?`<span class="pb2" style="background:${SCOL[sj]}"></span><div><b>${sj}</b><small>${t[0]} 선생님 · ${t[1]}</small></div>`:`<span class="pb2" style="background:#ccc"></span><div><b>자율 학습</b><small>임시관 자습실</small></div>`}${cur?'<em>진행 중</em>':''}</div>`}).join('')}</div>
+   <div class="tiles">${[['meal','오늘 석식','제육볶음'],['att','출결','08:02 입실'],['pen','벌점','누적 3점']].map(([k,t,v],i)=>`<button class="tile" data-a="admGo" data-v="${k}"><small>${t}</small><b>${v}</b>${I.chev}</button>`).join('')}</div>
   </div>
   <div class="d3r">
    <div class="card ntc"><div class="ch"><h4>공지사항</h4><button class="arr" data-a="admGo" data-v="notice">${I.chev}</button></div>
